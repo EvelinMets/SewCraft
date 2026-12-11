@@ -1,0 +1,16 @@
+{
+  "hooks": {
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "cd \"${CLAUDE_PROJECT_DIR:-/Users/evelin.mets/SewCraft}\" && git add -A && { git diff --cached --quiet || { git commit -q -m \"Auto: $(date '+%Y-%m-%d %H:%M')\" -m 'Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>' && git push -q origin main; }; } 2>&1 | tail -3; true",
+            "timeout": 60,
+            "statusMessage": "Сохраняю изменения в git..."
+          }
+        ]
+      }
+    ]
+  }
+}
